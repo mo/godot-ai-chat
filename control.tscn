@@ -1,0 +1,42 @@
+[gd_scene load_steps=2 format=3 uid="uid://cmvhn43bea2vf"]
+
+[ext_resource type="Script" uid="uid://s2qqtssnoiyd" path="res://main.gd" id="1_0fbet"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0fbet")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/GridContainer"]
+layout_mode = 2
+columns = 2
+
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/GridContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="MarginContainer/GridContainer/GridContainer"]
+layout_mode = 2
+text = "OK"
+
+[connection signal="text_submitted" from="MarginContainer/GridContainer/GridContainer/LineEdit" to="." method="_on_line_edit_text_submitted"]
